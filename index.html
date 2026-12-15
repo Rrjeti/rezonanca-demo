@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezonanca 2 · Demo e faqes së internetit</title>
+<meta name="claude:search" content="Rezonanca 2 hospital website demo, Spitali i Përgjithshëm Rezonanca 2, WordPress demo, Rrjeti Agency">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#206f6e;--p-d:#14504f;--deep:#0b2f2f;--mint:#2bf0a8;--mint-a:#8bffd3;
+  --tint:#e1f2ed;--tint-2:#eef8f5;--tint-3:#c9e8de;--hero:#e3f2ed;
+  --ink:#0b2f2f;--muted:#4a6462;--line:#c4e0d7;--bg:#fff;
+  --r:24px;--r-lg:30px;--shadow:0 18px 40px rgba(11,47,47,.12);
+  --font:Sora,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;font-size:16px;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--ink)}
+h1{font-size:clamp(40px,4.8vw,64px)}
+h2{font-size:clamp(30px,3.5vw,48px)}
+h3{font-size:20px;font-weight:500;letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+.lead{font-size:17px;color:var(--muted);max-width:620px}
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head p{margin-top:12px}
+
+/* red = still to be filled by the hospital */
+
+/* photos and photo slots */
+.photo{position:relative;border-radius:var(--r);overflow:hidden;min-height:200px;margin:0;background:var(--tint)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;min-height:200px;color:#fff;isolation:isolate}
+.tile::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;border:26px solid rgba(43,240,168,.10);z-index:-1}
+.tile i{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:var(--mint)}
+.tile i svg{width:26px;height:26px}
+.tile b{font-size:17px;font-weight:500;line-height:1.3}
+.tile small{font-size:13px;color:#bfe7dc;max-width:260px}
+.initials{width:100%;height:100%;display:grid;place-items:center}
+.initials span{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:36px;font-weight:600;color:#fff;letter-spacing:.02em}
+
+/* demo strip */
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);border-bottom:1px solid rgba(196,224,215,.6);backdrop-filter:saturate(1.3) blur(12px)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.brand{display:flex;align-items:center}
+.brand img{height:60px;width:auto}
+.menu{display:flex;gap:32px;font-size:15px}
+.menu a{color:#3d5c5a;padding:6px 0}
+.menu a:hover{color:var(--ink)}
+.menu a.on{color:var(--ink);font-weight:600}
+.nav-right{justify-self:end;display:flex;align-items:center;gap:10px}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:500;font-size:15px}
+.nav-cta svg{width:16px;height:16px}
+.burger{display:none;background:#fff;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--ink);place-items:center}
+.burger svg{width:22px;height:22px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15.5px;border:0;cursor:pointer;white-space:nowrap;background:var(--p);color:#fff;box-shadow:0 10px 22px rgba(32,111,110,.24);transition:background .15s,transform .15s}
+.btn:hover{background:var(--p-d);transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.btn-sm{height:44px;padding:0 20px;font-size:14.5px}
+.btn-light{background:#fff;color:var(--ink);box-shadow:none}
+.btn-light:hover{background:var(--tint-2)}
+.btn-ghost{background:var(--tint);color:var(--p);box-shadow:none}
+.btn-ghost:hover{background:var(--tint-3)}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:500}
+.link svg{width:16px;height:16px}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hero) 0%,#e7f5f0 62%,#fff 100%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr 1fr .9fr;grid-template-rows:auto auto;column-gap:32px;row-gap:26px;padding-top:124px;padding-bottom:72px}
+.hero-word{position:absolute;left:0;right:0;top:10px;text-align:center;font-weight:800;font-size:clamp(56px,15vw,206px);line-height:1;letter-spacing:-.055em;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.2) 96%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none;white-space:nowrap;z-index:0}
+.hero-subject{grid-column:1;grid-row:1;position:relative;z-index:1;margin:0;aspect-ratio:4/3.3;border-radius:32px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px rgba(11,47,47,.18);background:#fff}
+.hero-subject img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;border-radius:24px}
+.hero-subject figcaption{position:absolute;left:14px;bottom:14px;background:rgba(11,47,47,.74);color:#fff;font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero-visit{grid-column:3;grid-row:1;align-self:start;margin-top:22px;position:relative;z-index:1;display:flex;flex-direction:column;border-radius:28px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(10px);box-shadow:0 20px 44px rgba(11,47,47,.12);overflow:hidden}
+.hv-art{position:relative;height:220px;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.hv-art .arc{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:270px}
+.hv-art img{position:relative;height:96%;width:auto;max-width:none}
+.hv-body{padding:16px 20px 20px;background:#fff}
+.hv-body small{display:block;font-size:12.5px;color:var(--muted)}
+.hv-body b{display:block;font-size:16px;font-weight:600;margin:2px 0 10px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--tint);color:var(--p);font-weight:600;font-size:12.5px;border-radius:999px;padding:6px 12px}
+.pill svg{width:14px;height:14px}
+.hero-copy{grid-column:2;grid-row:1/3;align-self:end;position:relative;z-index:2}
+.hero-copy .hello{font-size:19px;color:var(--ink)}
+.hero-copy h1{margin:8px 0 14px;font-size:clamp(36px,3.9vw,56px);white-space:nowrap}
+.hero-copy .sub{font-size:16.5px;color:var(--muted);max-width:330px}
+.hero-copy .btn{margin-top:28px}
+.hero-copy .or{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+.hero-copy .or a{color:var(--p);font-weight:600}
+.hero-rate{grid-column:1;grid-row:2;align-self:end;justify-self:start;display:flex;align-items:center;gap:14px;max-width:400px;transition:transform .15s}
+.hero-rate:hover{transform:translateY(-2px)}
+.hero-rate .hr-ic{flex:none;width:34px;display:grid;place-items:center}
+.hero-rate .hr-ic svg{width:30px;height:42px;filter:drop-shadow(0 6px 10px rgba(11,47,47,.18))}
+.hero-rate .hr-score{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.hero-rate .hr-score em{font-style:normal;font-size:24px;font-weight:700;line-height:1;color:var(--ink)}
+.hero-rate .hr-score .stars{margin:0}
+.hero-rate .stars{display:flex;gap:2px;color:#f5b301;margin-bottom:3px}
+.hero-rate .stars svg{width:14px;height:14px;fill:currentColor}
+.hero-rate b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.hero-rate small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hero-rate .hr-go{flex:none;width:36px;height:36px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;margin-left:4px}
+.hero-rate .hr-go svg{width:16px;height:16px}
+.hero-docs{grid-column:3;grid-row:2;justify-self:end;align-self:end;display:flex;align-items:center;gap:14px}
+.avs{display:flex}
+.avs span{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 14px rgba(11,47,47,.12);background:var(--tint) center top/cover no-repeat;margin-left:-12px}
+.avs span:first-child{margin-left:0}
+.hero-docs b{display:block;font-size:22px;font-weight:500;line-height:1}
+.hero-docs small{font-size:13px;color:var(--muted)}
+
+/* ===== why ===== */
+.why-panel{display:grid;grid-template-columns:1fr 1px 1fr;gap:40px;background:var(--tint);border-radius:var(--r-lg);padding:30px 30px 30px 32px}
+.wp-copy{align-self:end;padding-bottom:10px}
+.wp-copy h3{font-size:clamp(24px,2.4vw,30px);font-weight:500}
+.wp-copy p{margin-top:14px;color:var(--muted);max-width:430px;font-size:15px}
+.wp-line{background:var(--line)}
+.wp-stats>*{min-width:0}
+.wp-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.stat-card{background:linear-gradient(180deg,#fff 50%,rgba(255,255,255,.3));border-radius:18px;padding:20px 20px 22px;min-height:210px;display:flex;flex-direction:column}
+.stat-card.low{margin-top:80px}
+.stat-card b{font-size:32px;font-weight:500;line-height:1.1}
+.stat-card small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.stat-card p{margin-top:auto;padding-top:22px;font-size:13.5px;color:var(--muted)}
+.stat-card .row{display:flex;align-items:center;gap:10px}
+.feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.feat{position:relative;background:var(--tint);border-radius:22px;padding:58px 26px 26px;margin-top:36px}
+.feat .tab{position:absolute;left:22px;top:-36px;width:66px;height:66px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--p)}
+.feat .tab svg{width:28px;height:28px}
+.feat h3{font-size:20px}
+.feat p{margin-top:10px;font-size:14.5px;color:var(--muted)}
+
+/* ===== article cards ===== */
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.art-card{position:relative;min-height:240px;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#2a8a86,#14504f 60%,#0b2f2f);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;isolation:isolate}
+.art-card .ph{position:absolute;right:-6px;bottom:0;height:94%;width:auto;max-width:none;z-index:-2}
+.art-card .bigic{position:absolute;right:18px;top:18px;width:120px;height:120px;border-radius:50%;background:rgba(43,240,168,.14);display:grid;place-items:center;color:var(--mint);z-index:-2}
+.art-card .bigic svg{width:56px;height:56px}
+.art-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,47,47,.9) 0%,rgba(20,80,79,.6) 50%,rgba(32,111,110,.12) 100%)}
+.art-card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#bfe7dc;margin-bottom:8px}
+.art-card h3{color:#fff;font-size:16.5px;font-weight:500;max-width:72%;line-height:1.35}
+.read{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#fff;color:var(--ink);border-radius:999px;height:42px;padding:0 18px;font-size:14px;font-weight:500;margin-top:14px}
+.read svg{width:16px;height:16px}
+
+/* ===== service image cards ===== */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{display:block}
+.svc-img{position:relative;aspect-ratio:9/10;border-radius:28px;overflow:hidden;background:transparent;display:flex;justify-content:center;align-items:flex-end}
+.svc-img .ph{height:90%;width:auto;max-width:none;transition:transform .3s}
+.svc-img .sp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.svc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,47,47,0) 55%,rgba(11,47,47,.28));pointer-events:none}
+.svc-card:hover .sp{transform:scale(1.04)}
+.svc-img .bigic{align-self:center;width:130px;height:130px;border-radius:50%;background:var(--tint-2);display:grid;place-items:center;color:var(--p)}
+.svc-img .bigic svg{width:60px;height:60px}
+.svc-img .tagic{position:absolute;left:16px;top:16px;z-index:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:500;color:var(--ink)}
+.svc-img .tagic i{width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--p);display:grid;place-items:center}
+.svc-img .tagic svg{width:16px;height:16px}
+.svc-img{--g:84px;--r:12px}
+.svc-img .sp,.svc-img::after{-webkit-mask:radial-gradient(circle calc(var(--g)/2 + var(--r)) at calc(100% - var(--g)/2) calc(100% - var(--g)/2),transparent 98%,#000 100%);mask:radial-gradient(circle calc(var(--g)/2 + var(--r)) at calc(100% - var(--g)/2) calc(100% - var(--g)/2),transparent 98%,#000 100%)}
+.svc-img .go{box-shadow:none;width:var(--g);height:var(--g)}
+.go{position:absolute;z-index:2;right:0;bottom:0;width:84px;height:84px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px #fff;transition:background .15s}
+.go svg{width:30px;height:30px}
+.svc-card:hover .go{background:var(--p-d)}
+.svc-card h3{padding:18px 20px 0;font-size:20px}
+.svc-card p{padding:4px 20px 0;font-size:14px;color:var(--muted)}
+
+/* ===== plan card (visiting specialists) ===== */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:#fff;border:1.5px solid var(--line);box-shadow:0 20px 46px rgba(11,47,47,.08);border-radius:var(--r-lg);padding:28px 28px 28px 44px;align-items:center}
+.plan+.plan{margin-top:24px}
+.plan h2{font-size:clamp(28px,3.3vw,42px)}
+.plan .lead{margin-top:14px;font-size:15px}
+.plan .when{margin-top:30px;font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.plan .who{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:15px;margin-top:10px}
+.plan .who svg{width:18px;height:18px;color:var(--p)}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:13px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--p) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>') center/14px no-repeat}
+.plan .btn{width:100%;max-width:440px;margin-top:28px}
+.plan .also{margin-top:16px;font-size:14px;color:var(--muted)}
+.plan .also a{color:var(--p);font-weight:600}
+.plan-art{position:relative;border-radius:26px;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);box-shadow:0 18px 40px rgba(11,47,47,.18);min-height:460px;height:100%;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.plan-art img{height:94%;width:auto;max-width:none;position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+
+/* ===== doctor "case" cards ===== */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.case{position:relative;display:grid;grid-template-columns:1.1fr 1fr;min-height:300px;border-radius:28px;background:#fff;border:1.5px solid var(--line);box-shadow:0 16px 36px rgba(11,47,47,.07);overflow:hidden;transition:box-shadow .15s,transform .15s}
+.case:hover{box-shadow:0 22px 48px rgba(11,47,47,.13);transform:translateY(-2px)}
+.case .pic{position:relative;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);clip-path:polygon(0 0,100% 0,74% 100%,0 100%);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding-right:12%}
+.case .pic img{height:92%;width:auto;max-width:none}
+.case .txt{padding:36px 26px 28px 4px;display:flex;flex-direction:column}
+.case small{color:var(--muted);font-size:14.5px;line-height:1.3}
+.case b{display:block;font-size:19px;font-weight:500;line-height:1.3;margin:4px 0 18px}
+.case .more{margin-top:auto;color:var(--p);font-weight:500;font-size:14.5px;display:inline-flex;gap:6px;align-items:center}
+.case .more svg{width:16px;height:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--tint);color:var(--ink);font-weight:500;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--p);color:#fff}
+
+/* ===== testimonials carousel ===== */
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.t-head h2{max-width:560px}
+.t-nav{display:flex;gap:12px}
+.t-nav button{width:50px;height:50px;border-radius:50%;border:0;background:var(--tint);color:var(--p);display:grid;place-items:center;cursor:pointer}
+.t-nav button.next{background:var(--p);color:#fff}
+.t-nav svg{width:20px;height:20px}
+.t-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.t-track::-webkit-scrollbar{display:none}
+.t-card{flex:0 0 calc((100% - 40px)*.29);scroll-snap-align:start;border:1.5px solid var(--line);border-radius:24px;padding:40px 26px 22px;display:flex;flex-direction:column;min-height:290px;background:#fff}
+.t-card{box-shadow:0 14px 32px rgba(11,47,47,.06)}
+.t-card.wide{flex-basis:calc((100% - 40px)*.42);background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);border-color:transparent;color:#fff}
+.t-card.wide blockquote{color:#fff}
+.t-card.wide .who small{color:#bfe7dc}
+.t-card.wide .av{background:rgba(255,255,255,.14);color:var(--mint)}
+.t-card .av svg{width:20px;height:20px}
+.t-card.go-card{background:var(--tint-2);border-color:transparent}
+.t-card.go-card .gbtn{margin-top:auto;align-self:flex-start}
+.t-card blockquote{margin:0;font-size:18px;line-height:1.45}
+.t-card .who{margin-top:auto;padding-top:22px}
+.t-card .av{width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:600;color:var(--p);margin-bottom:10px}
+.t-card .who b{display:block;font-weight:500;font-size:15px}
+.t-card .who small{font-size:13.5px;color:var(--muted)}
+.t-card.wide .who{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px 10px 10px}
+.t-card.wide .who b{color:#fff}
+.t-card.wide .av{margin:0}
+.note{margin-top:20px;font-size:13.5px}
+
+/* ===== gallery ===== */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
+.gallery .big{grid-column:span 2;grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+
+/* ===== FAQ ===== */
+.faq-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch}
+.faq-img{min-height:340px;border-radius:28px}
+.acc details{position:relative;border:1.5px solid var(--line);border-radius:22px;background:#fff;margin-bottom:14px;overflow:hidden}
+.acc details:last-child{margin-bottom:0}
+.acc summary{padding:24px 70px 24px 26px;font-size:17px;font-weight:500;cursor:pointer;list-style:none;position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:19px;line-height:1;font-weight:400}
+.acc details[open]{background:var(--tint);border-color:transparent}
+.acc details[open] summary::after{content:"–";background:none;color:var(--ink)}
+.acc details[open]::before{content:"";position:absolute;left:0;top:26px;width:4px;height:22px;border-radius:0 4px 4px 0;background:var(--p)}
+.acc details p{padding:0 70px 24px 26px;color:var(--muted);font-size:15px;margin-top:-8px}
+.acc details p a{color:var(--p);font-weight:600}
+
+/* ===== contact info + form ===== */
+.ci-grid{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:stretch}
+.ci-left{display:flex;flex-direction:column;gap:22px}
+.ci-card{background:var(--tint);border-radius:28px;padding:44px 40px;text-align:center}
+.ci-card h2{font-size:clamp(30px,3.3vw,44px)}
+.ci-card>p{margin:14px auto 0;color:var(--muted);max-width:420px}
+.ci-social{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.ci-social a,.f-soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:1.5px solid var(--line);background:#fff}
+.ci-social svg,.f-soc svg{width:19px;height:19px}
+.ci-lines{display:flex;flex-direction:column;gap:12px;margin-top:26px;text-align:left;background:#fff;border-radius:20px;padding:20px 22px}
+.cl{display:flex;align-items:center;gap:12px;font-size:14.5px}
+.cl b{font-weight:600;color:var(--p)}
+.ic{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--p);display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px}
+.ci-photo{flex:1;min-height:280px;border-radius:28px}
+.ci-form{background:var(--tint);border-radius:28px;padding:48px 48px 40px}
+form.book{display:grid;grid-template-columns:1fr;gap:18px}
+label.f{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#3d5c5a}
+label.f input,label.f select,label.f textarea{height:48px;border-radius:12px;border:1.5px solid #b7d8cd;background:rgba(255,255,255,.55);padding:0 14px;font-size:15px;color:var(--ink);outline:none;text-transform:none;letter-spacing:0;transition:border-color .15s,background .15s}
+label.f textarea{height:130px;padding:12px 14px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--p);background:#fff}
+.consent{display:flex;gap:10px;font-size:13px;color:var(--muted);align-items:flex-start}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--p)}
+.consent a{color:var(--p)}
+.form-note{font-size:12.5px;color:var(--muted)}
+form.book .btn{width:100%}
+
+/* ===== appointment band ===== */
+.band-sec{padding:150px 0 40px}
+.band{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);box-shadow:0 22px 50px rgba(11,47,47,.18);border-radius:28px;min-height:320px;padding:0 30px}
+.band h2{font-size:clamp(28px,2.9vw,38px);font-weight:500;line-height:1.2;padding:40px 0;color:#fff}
+.band-person{align-self:end;height:430px;width:auto;max-width:none;margin-top:-140px}
+.band-form{display:flex;align-items:center;background:#fff;border:0;border-radius:999px;padding:5px 5px 5px 20px;justify-self:end;width:100%;max-width:340px}
+.band-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:14.5px;color:var(--ink)}
+.band-form .btn{height:42px;padding:0 18px;font-size:14px;box-shadow:none}
+
+/* ===== footer ===== */
+footer.site{padding:0 20px 20px}
+.foot{position:relative;overflow:hidden;max-width:1240px;margin:0 auto;background:var(--tint);border-radius:28px;padding:60px 80px;display:grid;grid-template-columns:1.05fr 1px 1fr;gap:70px}
+.foot-deco{position:absolute;right:-30px;top:-40px;width:230px;height:230px;color:#fff;opacity:.9;pointer-events:none}
+.f-brand{display:flex;align-items:center;gap:14px}
+.f-brand img{height:64px;width:auto;background:#fff;border-radius:14px;padding:4px 8px;border:1.5px solid var(--line)}
+.f-brand b{display:block;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.f-brand small{color:var(--muted);font-size:14px}
+.f-soc{display:flex;gap:12px;margin-top:26px}
+.f-hr{height:1px;background:var(--line);margin:28px 0}
+.f-cols{display:grid;grid-template-columns:repeat(3,auto);gap:30px;justify-content:space-between}
+.f-cols h4{font-size:15.5px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+.f-cols a{display:block;font-size:14.5px;color:#3d5c5a;padding:4px 0}
+.f-cols a:hover{color:var(--p)}
+.f-line{background:var(--line)}
+.f-right{align-self:center;position:relative}
+.f-right h3{font-size:clamp(30px,3.2vw,44px);font-weight:500;line-height:1.18;letter-spacing:-.03em}
+.f-call{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.f-call .num{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500}
+.f-call .num svg{width:17px;height:17px;color:var(--p)}
+.f-right p{margin-top:14px;font-size:14px;color:var(--muted);max-width:420px}
+.f-right .copy{margin-top:30px}
+
+/* mobile bar */
+.mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;border-radius:999px;box-shadow:0 12px 34px rgba(11,47,47,.28);padding:6px;gap:6px}
+.mbar a{flex:1;height:48px}
+
+/* inner pages */
+.page-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hero) 0%,#fff 100%);padding:56px 0 64px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:16px}
+.crumbs a{color:var(--muted)}
+.dept-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.dept-hero .art{position:relative;height:420px;border-radius:28px 28px 0 0;background:linear-gradient(160deg,#2a8a86 0%,#14504f 55%,#0b2f2f 100%);overflow:hidden;box-shadow:0 18px 40px rgba(11,47,47,.16)}
+.dept-hero .art .initials span{width:150px;height:150px;font-size:48px}
+.dept-hero .art .arc{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:420px}
+.dept-hero .art img.cut{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:400px;width:auto;max-width:none}
+.hero-ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--tint);border-radius:28px;padding:34px}
+.panel h2{font-size:28px}
+.article{max-width:780px;margin:0 auto}
+.article p{font-size:17px;line-height:1.75;margin-bottom:18px}
+.article .cover{position:relative;border-radius:28px;height:340px;margin:32px 0;min-height:0}
+.map-card{display:flex;flex-direction:column;background:var(--tint);border-radius:28px;overflow:hidden}
+.map-card .photo{border-radius:0;min-height:0;aspect-ratio:16/9}
+.mc-body{display:flex;gap:14px;padding:22px 24px}
+.mc-body b{display:block;font-size:17px;font-weight:600}
+.mc-body p{margin:6px 0 10px;font-size:15px;color:var(--muted)}
+.notify{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--tint);border-radius:28px;padding:44px;margin-top:24px;align-items:center}
+.notify form.book{background:#fff;border-radius:22px;padding:28px}
+.thanks{text-align:center;max-width:640px;margin:0 auto;padding:40px 0}
+.thanks .big-ic{width:84px;height:84px;margin:0 auto 26px;border-radius:50%;background:var(--p);display:grid;place-items:center;color:#fff}
+.thanks .big-ic svg{width:40px;height:40px}
+
+/* grid children must be allowed to shrink below their images */
+.svc-grid>*,.case-grid>*,.art-grid>*,.plan>*,.hero-in>*,.ci-grid>*,.faq-wrap>*,.two-col>*,.case>*,.band>*,.why-panel>*,.feat3>*{min-width:0}
+.svc-img,.case .pic,.plan-art,.hv-art{contain:size layout}
+.hv-art{contain:none}
+
+[data-page]{display:none}
+[data-page].show{display:block}
+
+/* ===== responsive ===== */
+@media (max-width:1180px){
+  .menu{gap:20px;font-size:14px}
+  .foot{padding:52px 48px;gap:48px}
+}
+@media (max-width:1024px){
+  .menu{display:none}
+  .burger{display:grid}
+  .nav{grid-template-columns:auto 1fr}
+  .menu.open{display:flex;position:absolute;top:84px;left:0;right:0;flex-direction:column;background:#fff;padding:10px 24px 22px;gap:0;box-shadow:var(--shadow);font-size:16px}
+  .menu.open a{padding:14px 0;border-bottom:1px solid var(--tint)}
+  .hero-in{grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto auto;padding-top:96px;column-gap:24px}
+  .hero-subject{grid-column:1;grid-row:1}
+  .hero-visit{grid-column:2;grid-row:1;margin-top:0;align-self:end}
+  .hero-copy{grid-column:1/-1;grid-row:2;padding-top:12px}
+  .hero-copy .sub{max-width:520px}
+  .hero-rate{grid-column:1;grid-row:3}
+  .hero-docs{grid-column:2;grid-row:3}
+  .why-panel{grid-template-columns:1fr;gap:24px}
+  .wp-line{display:none}
+  .wp-copy{align-self:start}
+  .stat-card.low{margin-top:40px}
+  .plan{padding:28px;gap:30px}
+  .t-card{flex-basis:calc((100% - 20px)*.44)}
+  .t-card.wide{flex-basis:calc((100% - 20px)*.56)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery .big{grid-column:span 2;grid-row:span 1}
+  .foot{grid-template-columns:1fr;gap:36px}
+  .f-line{display:none}
+  .mbar{display:flex}
+  footer.site{padding-bottom:92px}
+  .dept-hero{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .art-grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .case-grid{grid-template-columns:1fr}
+  .ci-grid,.faq-wrap,.notify{grid-template-columns:1fr}
+  .faq-img{min-height:260px}
+  .band{grid-template-columns:1fr;text-align:center;padding:0 24px;gap:0}
+  .band h2{padding:36px 0 18px}
+  .band-form{justify-self:center;max-width:420px}
+  .band-person{grid-row:3;justify-self:center;height:300px;margin-top:20px}
+  .band-sec{padding-top:72px}
+}
+@media (max-width:860px){
+  .sec{padding:72px 0}
+  .plan{grid-template-columns:1fr}
+  .plan-art{min-height:380px}
+  .two-col,.dept-hero{grid-template-columns:1fr}
+  .dept-hero .art{height:340px}
+  .dept-hero .art img.cut{height:330px}
+  .dept-hero .art .arc{width:340px}
+  .feat3{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .nav{height:70px}
+  .brand img{height:50px}
+  .menu.open{top:70px}
+  .nav-cta{display:none}
+  .hero-in{grid-template-columns:1fr;padding-top:62px;padding-bottom:48px;row-gap:22px}
+  .hero-subject{grid-column:1;grid-row:1;aspect-ratio:4/3;border-width:6px}
+  .hero-subject figcaption{display:none}
+  .hero-copy{grid-column:1;grid-row:2;padding-top:0}
+  .hero-visit{grid-column:1;grid-row:3;flex-direction:row;align-items:stretch}
+  .hv-art{height:170px;width:42%;flex:none}
+  .hero-visit>div:last-child{align-self:center}
+  .hv-art .arc{width:170px}
+  .hv-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .hero-rate{grid-column:1;grid-row:4}
+  .hero-docs{grid-column:1;grid-row:5;justify-self:start}
+  .hero-rate p{font-size:16px}
+  .hero-copy .btn{width:100%}
+  .why-panel{padding:22px}
+  .wp-stats{grid-template-columns:1fr;gap:14px}
+  .stat-card{min-height:0}
+  .stat-card.low{margin-top:0}
+  .stat-card p{padding-top:14px}
+  .wp-stats{gap:12px}
+  .stat-card{padding:16px;min-height:190px}
+  .stat-card b{font-size:26px}
+  .art-grid{grid-template-columns:1fr}
+  .svc-grid{gap:14px}
+  .svc-img{border-radius:20px}
+  .svc-img .tagic{display:none}
+  .go{width:50px;height:50px;box-shadow:0 0 0 8px #fff}
+  .svc-img{--g:50px;--r:8px}
+  .go svg{width:20px;height:20px}
+  .svc-card h3{padding:12px 6px 0;font-size:16px}
+  .svc-card p{display:none}
+  .plan{padding:22px}
+  .plan-art{min-height:320px}
+  .case{grid-template-columns:1fr 1fr;min-height:240px}
+  .case .txt{padding:24px 18px 22px 0}
+  .case b{font-size:16.5px;margin-bottom:12px}
+  .case small{font-size:13px}
+  .t-head{flex-direction:column;align-items:flex-start}
+  .t-card,.t-card.wide{flex-basis:86%}
+  .t-card blockquote{font-size:16.5px}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:190px}
+  .gallery .big,.gallery .wide{grid-column:auto}
+  .acc summary{font-size:15.5px;padding:20px 60px 20px 20px}
+  .acc details p{padding:0 22px 20px 20px}
+  .ci-card{padding:34px 20px}
+  .ci-form{padding:28px 20px}
+  .ci-lines{padding:16px}
+  .band h2{font-size:26px}
+  .band-person{height:250px}
+  footer.site{padding:0 10px 92px}
+  .foot{padding:40px 22px}
+  .f-cols{grid-template-columns:1fr 1fr}
+  .foot-deco{width:150px;height:150px}
+  .notify{padding:24px}
+  .notify form.book{padding:20px}
+  .panel{padding:24px}
+}
+
+.about-team{aspect-ratio:2/1;border-radius:28px;min-height:0}
+@media (max-width:600px){.about-team{aspect-ratio:4/3}}
+/* ===== hero v9: doctor cutout + 3D heart, like the reference ===== */
+.hero-subject{grid-column:1;grid-row:1/3;align-self:end;justify-self:start;aspect-ratio:auto;height:560px;margin:0 0 -72px -16px;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;display:flex;align-items:flex-end}
+.hero-subject img{position:static;height:100%;width:auto;max-width:none;object-fit:contain;border-radius:0;-webkit-mask:linear-gradient(180deg,#000 45%,transparent 84%);mask:linear-gradient(180deg,#000 45%,transparent 84%)}
+.hero-art{grid-column:3;grid-row:1;align-self:center;justify-self:center;position:relative;z-index:1;margin-top:10px}
+.hero-art img{display:block;width:min(330px,100%);height:auto;filter:drop-shadow(0 34px 44px rgba(11,47,47,.22));animation:hfloat 6s ease-in-out infinite}
+@keyframes hfloat{50%{transform:translateY(-12px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
+.hero-rate{position:relative;z-index:3}
+.hero-docs{position:relative;z-index:3}
+@media (max-width:1024px){
+  .hero-subject{grid-column:1;grid-row:1;height:460px;margin:0 0 -70px -12px}
+  .hero-art{grid-column:2;grid-row:1;align-self:center;margin-top:0}
+  .hero-art img{width:min(280px,100%)}
+}
+@media (max-width:600px){
+  .hero-subject{grid-column:1;grid-row:1;height:330px;margin:0 0 -40px -10px}
+  .hero-art{grid-column:1;grid-row:1;justify-self:end;align-self:start;margin:54px -4px 0 0}
+  .hero-art img{width:138px}
+  .hero-rate{grid-column:1;grid-row:3}
+  .hero-docs{grid-column:1;grid-row:4;justify-self:start}
+}
+/* ===== hero v12: copy on the left, doctor rows on the right, doctor count in the middle of the group ===== */
+.hero-in{grid-template-columns:.85fr 1.55fr;column-gap:40px}
+.hero-subject.hero-group{grid-column:2;grid-row:1/3;align-self:end;justify-self:stretch;width:100%;height:auto;aspect-ratio:1/.7;margin:0 -2% -60px 0;display:block;position:relative;overflow:visible}
+.hg{position:absolute;inset:0;-webkit-mask:linear-gradient(180deg,#000 68%,transparent 94%);mask:linear-gradient(180deg,#000 68%,transparent 94%)}
+.hg img{position:absolute;max-width:none;width:auto;border-radius:0;transform:translateX(-50%);-webkit-mask:linear-gradient(180deg,#000 66%,transparent 86%);mask:linear-gradient(180deg,#000 66%,transparent 86%);filter:drop-shadow(0 12px 20px rgba(11,47,47,.12))}
+.hg .b4{-webkit-mask:linear-gradient(180deg,#000 66%,transparent 86%),linear-gradient(90deg,#000 86%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 66%,transparent 86%),linear-gradient(90deg,#000 86%,transparent 99%);mask-composite:intersect}
+.hg .b1,.hg .b2,.hg .b3,.hg .b4{top:2%;height:62%;z-index:1}
+.hg .b1{left:13%}.hg .b2{left:37.5%}.hg .b3{left:62.5%}.hg .b4{left:87%}
+.hg .f1,.hg .f2,.hg .f3{top:27%;height:73%;z-index:2}
+.hg .f1{left:25%}.hg .f2{left:50%}.hg .f3{left:75%}
+.hg-count{position:absolute;left:50%;top:63%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;padding:10px 22px 10px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(11,47,47,.18);white-space:nowrap}
+.hg-count img{position:static;width:54px;height:auto;max-width:none;-webkit-mask:none;mask:none;border-radius:0;filter:drop-shadow(0 6px 8px rgba(11,47,47,.2))}
+.hg-count b{display:block;font-size:24px;font-weight:600;line-height:1;color:var(--ink)}
+.hg-count small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hero-copy{grid-column:1;grid-row:1;align-self:center;justify-self:start;padding-bottom:30px;max-width:380px}
+.hero-rate{grid-column:1;grid-row:2;align-self:end;position:relative;z-index:3}
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto;column-gap:20px}
+  .hero-subject.hero-group{grid-column:2;grid-row:1/3;margin:0 -2% -50px 0}
+  .hero-copy{grid-column:1;grid-row:1;padding:0 0 20px}
+  .hero-copy h1{font-size:clamp(30px,4.4vw,48px)}
+  .hero-rate{grid-column:1;grid-row:2}
+  .hg-count{padding:8px 16px 8px 8px;gap:9px}.hg-count img{width:34px}.hg-count b{font-size:19px}.hg-count small{font-size:11.5px}
+}
+@media (max-width:600px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-copy{grid-column:1;grid-row:1;padding:0;max-width:none}
+  .hero-subject.hero-group{grid-column:1;grid-row:2;margin:6px -4px -30px;width:auto}
+  .hero-rate{grid-column:1;grid-row:3}
+}
+
+/* ===== v13: more colour, less boxing ===== */
+:root{--sky:var(--p)}
+.nav-cta{background:var(--p);color:#fff;height:46px;padding:0 7px 0 20px;border-radius:999px;gap:12px;font-weight:500;transition:background .15s}
+.nav-cta:hover{background:var(--p-d)}
+.nav-cta i{width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--deep);display:grid;place-items:center}
+.nav-cta i svg{width:16px;height:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:var(--tint-2);color:var(--p);font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1.3;margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.tone-mint{background:var(--tint)}
+.tone-mint .eyebrow{background:#fff}
+.tone-dark{background:linear-gradient(160deg,#1a5f5e 0%,#14504f 45%,#0b2f2f 100%);color:#fff}
+.tone-dark .eyebrow{background:rgba(255,255,255,.1);color:#fff}
+.cta-sec{padding-top:0}
+.tone-mint+.cta-sec{padding-top:96px}
+/* about */
+.why-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.why-grid>*{min-width:0}
+.why-photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1.02}
+.why-photo img{width:100%;height:100%;object-fit:cover}
+.why-copy .lead{margin-top:14px}
+.pts{display:flex;flex-direction:column;gap:22px;margin:30px 0 34px}
+.pt{display:flex;gap:16px;align-items:flex-start}
+.pt i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--deep);color:var(--sky);display:grid;place-items:center}
+.pt i svg{width:22px;height:22px}
+.pt h3{font-size:18px;font-weight:500;line-height:1.3}
+.pt p{color:var(--muted);font-size:15px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px}
+.stats>div{position:relative;border-top:1px solid var(--line);padding-top:24px}
+.stats>div::before{content:"";position:absolute;top:-2px;left:0;width:56px;height:3px;border-radius:3px;background:var(--sky)}
+.stats b{display:block;font-size:clamp(34px,3.8vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.stats b em{font-style:normal;color:var(--sky)}
+.stats small{display:block;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4;max-width:220px}
+/* services header */
+.sh-right{display:flex;align-items:center;gap:28px;max-width:560px}
+.sec-head:has(.eyebrow),.t-head{align-items:flex-end}
+.sh-right p{margin:0;color:var(--muted);font-size:15.5px}
+.sh-right .btn{flex:none}
+/* visiting specialist on dark */
+.tone-dark .plan{background:none;border:0;box-shadow:none;padding:0}
+.tone-dark .plan h2,.tone-dark .plan .when{color:#fff}
+.tone-dark .plan .lead,.tone-dark .plan .who,.tone-dark .plan .also{color:rgba(255,255,255,.75)}
+.tone-dark .plan .who svg{color:var(--sky)}
+.tone-dark .plan .also a{color:var(--mint-a)}
+.tone-dark .checks li{color:#fff}
+.tone-dark .checks li::before{background-color:var(--sky)}
+.tone-dark .plan .btn{background:#fff;color:var(--deep)}
+.tone-dark .plan .btn:hover{background:var(--mint-a)}
+.tone-dark .plan-art{background:linear-gradient(160deg,#2a8a86 0%,#1d6d6b 60%,#14504f 100%);box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+/* doctors, testimonials, faq: fewer borders */
+.case{border:0;box-shadow:0 14px 34px rgba(11,47,47,.07)}
+.t-card:not(.wide){border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:34px 6px 10px;position:relative}
+.t-card:not(.wide)::before{content:"";position:absolute;top:-2px;left:6px;width:56px;height:3px;border-radius:3px;background:var(--sky)}
+.t-card.go-card{background:none}
+.acc details{border:0;background:#fff}
+.tone-mint .acc details[open]{background:#fff}
+.acc details[open]::before{background:var(--sky)}
+/* contact: open layout */
+.cta-sec .ci-card{background:none;padding:8px 0 0;text-align:left}
+.cta-sec .ci-card>p{margin-left:0}
+.cta-sec .ci-social{justify-content:flex-start}
+.ci-card .ci-lines{background:none;padding:0}
+.ci-lines svg{color:var(--sky)}
+@media (max-width:1024px){.why-grid{gap:40px}.sh-right{gap:20px}}
+@media (max-width:900px){
+  .why-grid{grid-template-columns:1fr}
+  .why-photo{aspect-ratio:16/10}
+  .stats{grid-template-columns:repeat(2,1fr);gap:36px 24px;margin-top:52px}
+  .sh-right{max-width:none;width:100%;justify-content:space-between}
+}
+@media (max-width:600px){
+  .tone-mint+.cta-sec{padding-top:64px}
+  .stats small{font-size:14px}
+  .sh-right{flex-direction:column;align-items:flex-start;gap:16px}
+  .pts{margin:24px 0 28px}
+}
+
+/* ===== v14: no blue, doctor cards, reviews, back to top ===== */
+.nav-cta i{background:var(--mint);color:var(--deep)}
+.pt i{color:var(--mint)}
+.tone-dark .eyebrow::before{background:var(--mint)}
+.tone-dark .plan .who svg{color:var(--mint)}
+.tone-dark .checks li::before{background:var(--mint) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%230b2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>') center/14px no-repeat}
+.ci-lines svg{color:inherit}
+/* specialist from Germany: no card, bigger photo, fade from bottom */
+.tone-dark .plan-art{background:none;border:0;box-shadow:none;overflow:visible;contain:none;min-height:520px}
+.tone-dark .plan-art img{height:112%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+/* doctor cards: white, short, head sticks out */
+.case-grid{row-gap:86px;padding-top:56px}
+.case{overflow:visible;min-height:236px;background:#fff;border:0;box-shadow:0 14px 34px rgba(11,47,47,.08)}
+.case .pic{background:none;clip-path:none;padding:0;overflow:visible;contain:none;position:relative}
+.case .pic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:132%;width:auto;max-width:118%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 62%,transparent 99%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect;transition:transform .2s}
+.case:hover .pic img{transform:translateX(-50%) scale(1.03);transform-origin:bottom}
+.case .txt{padding:34px 26px 28px 8px}
+/* reviews */
+.rv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.rv-grid>*{min-width:0}
+.rv-top{display:flex;align-items:center;gap:18px}
+.rv-pin svg{width:44px;height:62px;display:block;filter:drop-shadow(0 8px 14px rgba(11,47,47,.18))}
+.rv-num{font-size:clamp(72px,8vw,112px);font-weight:600;letter-spacing:-.05em;line-height:.9}
+.rv-stars{display:flex;gap:4px;color:#f5b301;margin-top:16px}
+.rv-stars svg{width:24px;height:24px;fill:currentColor}
+.rv-lbl{margin-top:12px;font-weight:500;font-size:17px}
+.rv-ask{margin-top:22px;color:var(--muted);font-size:15.5px;max-width:380px}
+.rv-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--p);font-weight:600;border-bottom:1.5px solid var(--line);padding-bottom:3px}
+.rv-link svg{width:16px;height:16px}
+.rv-promise h3{font-size:15px;font-weight:600;color:var(--p);margin-bottom:6px}
+.rv-item{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rv-item:last-child{border-bottom:0}
+.rv-item i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--p);display:grid;place-items:center}
+.rv-item i svg{width:21px;height:21px}
+.rv-item b{display:block;font-size:17px;font-weight:500}
+.rv-item p{margin-top:4px;color:var(--muted);font-size:15px}
+/* gallery photos only */
+.gallery{grid-auto-rows:230px}
+/* FAQ as open list */
+.acc details,.tone-mint .acc details,.tone-mint .acc details[open],.acc details[open]{background:none;border:0;border-bottom:1px solid #b9dccf;border-radius:0;margin:0}
+.acc details:first-child{border-top:1px solid #b9dccf}
+.acc details[open]::before{display:none}
+.acc summary{padding:24px 56px 24px 0}
+.acc summary::after{right:0}
+.acc details p{padding:0 56px 24px 0}
+/* hero word on phone sits behind the doctors */
+.hg-word{display:none}
+/* back to top */
+.to-top{position:fixed;right:24px;bottom:24px;z-index:60;width:50px;height:50px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(11,47,47,.25);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--p-d)}
+.to-top svg{width:22px;height:22px}
+@media (max-width:900px){
+  .rv-grid{grid-template-columns:1fr;gap:36px}
+  .tone-dark .plan-art{min-height:440px}
+  .tone-dark .plan-art img{height:100%}
+}
+@media (max-width:1024px){.to-top{bottom:96px;right:16px;width:46px;height:46px}}
+@media (max-width:600px){
+  .case-grid{row-gap:70px;padding-top:44px}
+  .case{min-height:200px}
+  .case .pic img{height:128%}
+  .case .txt{padding:22px 16px 20px 4px}
+  .hero-word{display:none}
+  .hero-group{position:relative}
+  .hg-word{display:block;position:absolute;left:-4%;right:-4%;top:-7%;text-align:center;font-weight:800;font-size:16.5vw;line-height:1;letter-spacing:-.055em;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.25) 96%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none;white-space:nowrap;z-index:0}
+  .hero-group .hg{z-index:1}
+  .hero-group .hg-count{z-index:2}
+  .gallery{grid-auto-rows:200px}
+  .rv-num{font-size:84px}
+  .tone-dark .plan-art{min-height:360px}
+  .tone-dark .plan-art img{height:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="Rezonanca 2, ballina"><img src="img/logo-teal.webp" alt="Alma Mater Europaea · Spitali i Përgjithshëm Rezonanca 2" width="118" height="93"></a>
+    <nav class="menu" id="menu">
+      <a href="#/" data-nav="home">Ballina</a>
+      <a href="#/sherbimet" data-nav="sherbimet">Shërbimet</a>
+      <a href="#/mjeket" data-nav="mjeket">Mjekët</a>
+      <a href="#/specialistet" data-nav="specialistet">Specialistë nga jashtë</a>
+      <a href="#/lajme" data-nav="lajme">Lajme</a>
+      <a href="#/rreth-nesh" data-nav="rreth-nesh">Rreth nesh</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="#/kontakt"><span>Na kontaktoni</span><i><svg data-i="ur"></svg></i></a>
+      <button class="burger" id="burger" aria-label="Menyja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section data-page="home">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-word" aria-hidden="true">Rezonanca</div>
+      <figure class="hero-subject hero-group" aria-label="Mjekë të Rezonanca 2">
+  <div class="hg-word" aria-hidden="true">Rezonanca</div>
+        <div class="hg">
+          <img class="b1" src="img/row-filiz-bilir.webp" alt="Dr. Filiz Bilir" width="289" height="510">
+          <img class="b2" src="img/row-cemil-bilir.webp" alt="Dr. Cemil Bilir" width="356" height="510">
+          <img class="b3" src="img/row-rrahman-shala.webp" alt="Dr. Rrahman Shala" width="331" height="510">
+          <img class="b4" src="img/row-faik-qosja.webp" alt="Dr. Faik Qosja" width="376" height="510">
+          <img class="f1" src="img/row-arsim-elezaj.webp" alt="Dr. Arsim Elezaj" width="386" height="510">
+          <img class="f2" src="img/row-leminot-salihu.webp" alt="Dr. Leminot Salihu" width="315" height="510" fetchpriority="high">
+          <img class="f3" src="img/row-clirim-vehapi.webp" alt="Dr. Clirim Vehapi" width="315" height="510">
+        </div>
+        <div class="hg-count"><img src="img/hero-zemra.webp" alt="" aria-hidden="true" width="644" height="697"><div><b class="n-docs"></b><small>mjekë në ekipin tonë</small></div></div>
+      </figure>
+      <div class="hero-copy">
+        <p class="hello">Mirë se vini në</p>
+        <h1>Rezonanca 2</h1>
+        <p class="sub">Spitali i Përgjithshëm: mjekë specialistë, diagnostikë dhe kirurgji, të gjitha nën një çati.</p>
+        <a class="btn" href="#/rezervo">Rezervo terminin<svg data-i="ur"></svg></a>
+        <span class="or">ose na telefononi: <a href="tel:+38349603330">+383 49 603 330</a></span>
+      </div>
+      <a class="hero-rate" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener">
+        <span class="hr-ic"><svg viewBox="0 0 24 34" aria-label="Google Maps" role="img"><defs><clipPath id="gmpin"><path d="M12 0C5.37 0 0 5.3 0 11.9 0 20.8 12 34 12 34s12-13.2 12-22.1C24 5.3 18.63 0 12 0z"/></clipPath></defs><g clip-path="url(#gmpin)"><rect width="24" height="34" fill="#34a853"/><path d="M0 0h24L2 22 0 20z" fill="#4285f4"/><path d="M7 0h17v12L12 12z" fill="#ea4335"/><path d="M0 0h9L0 9z" fill="#1a73e8"/><path d="M2 22 14 10l10 2v4L8 34H0z" fill="#fbbc04"/></g><circle cx="12" cy="11.9" r="4.3" fill="#fff"/></svg></span>
+        <span><span class="hr-score"><em>4.9</em><span class="stars"><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg></span></span><b>Vlerësimi në Google</b><small>Nga pacientët në Google Maps</small></span>
+        <span class="hr-go"><svg data-i="ur"></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- WHY (open layout) -->
+  <section class="sec why2">
+    <div class="wrap">
+      <div class="why-grid">
+        <figure class="photo why-photo"><img src="img/rezonanca-2-ekipi-ndertesa.webp" alt="Ekipi i Spitalit Rezonanca 2 para ndërtesës" loading="lazy" width="1320" height="655" style="object-position:50% 45%"></figure>
+        <div class="why-copy">
+          <span class="eyebrow">Rreth nesh</span>
+          <h2>Pse Rezonanca 2?</h2>
+          <p class="lead">Spital i përgjithshëm me mjekë specialistë, diagnostikë dhe kirurgji nën një çati, që ju të merrni kujdes të mirë mjekësor këtu, pa pasur nevojë të udhëtoni jashtë.</p>
+          <div class="pts">
+            <div class="pt"><i><svg data-i="scan"></svg></i><div><h3>Diagnostikë në vend</h3><p>Rezonancë magnetike, CT, radiografi dhe laborator, pa ju dërguar gjetiu.</p></div></div>
+            <div class="pt"><i><svg data-i="clock"></svg></i><div><h3>Urgjenca 24 orë</h3><p>Jemi këtu ditë e natë. Për ndihmë të shpejtë: +383 49 603 330.</p></div></div>
+            <div class="pt"><i><svg data-i="globe"></svg></i><div><h3>Specialistë nga Gjermania</h3><p>Kirurgë që punojnë jashtë vendit vijnë te ne, që ju të mos udhëtoni.</p></div></div>
+          </div>
+          <a class="btn" href="#/rreth-nesh">Më shumë për ne<svg data-i="ur"></svg></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b><span class="n-docs"></span></b><small>Mjekë specialistë në ekipin tonë</small></div>
+        <div><b><span class="n-depts"></span></b><small>Reparte nën një çati</small></div>
+        <div><b>24 orë</b><small>Urgjenca, çdo ditë të javës</small></div>
+        <div><b>MR · CT</b><small>Diagnostikë në vend, pa ju dërguar gjetiu</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="sec tone-mint">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Lajme</span><h2>Lajme dhe këshilla</h2></div><a class="btn" href="#/lajme">Të gjitha<svg data-i="ur"></svg></a></div>
+      <div class="art-grid" id="home-news"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Shërbimet</span><h2>Shërbimet tona</h2></div><div class="sh-right"><p>Nga kontrolla e parë te operacioni, me mjekë që i njihni me emër.</p><a class="btn" href="#/sherbimet">Të gjitha shërbimet<svg data-i="ur"></svg></a></div></div>
+      <div class="svc-grid" id="home-svc"></div>
+    </div>
+  </section>
+
+  <!-- VISITING SPECIALIST (dark band) -->
+  <section class="sec tone-dark">
+    <div class="wrap" id="home-plan"></div>
+  </section>
+
+  <!-- DOCTORS (case cards) -->
+  <section class="sec tone-mint">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Ekipi</span><h2>Mjekët tanë</h2></div><a class="btn" href="#/mjeket">Të gjithë<svg data-i="ur"></svg></a></div>
+      <div class="case-grid" id="home-docs"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="vleresimet">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Vlerësime</span><h2>Vlerësimet e pacientëve</h2></div><a class="btn" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener">Lexoni vlerësimet<svg data-i="ur"></svg></a></div>
+      <div class="rv-grid">
+        <div class="rv-score">
+          <div class="rv-top"><span class="rv-pin"><svg viewBox="0 0 24 34" aria-label="Google Maps" role="img"><defs><clipPath id="gmpin2"><path d="M12 0C5.37 0 0 5.3 0 11.9 0 20.8 12 34 12 34s12-13.2 12-22.1C24 5.3 18.63 0 12 0z"/></clipPath></defs><g clip-path="url(#gmpin2)"><rect width="24" height="34" fill="#34a853"/><path d="M0 0h24L2 22 0 20z" fill="#4285f4"/><path d="M7 0h17v12L12 12z" fill="#ea4335"/><path d="M0 0h9L0 9z" fill="#1a73e8"/><path d="M2 22 14 10l10 2v4L8 34H0z" fill="#fbbc04"/></g><circle cx="12" cy="11.9" r="4.3" fill="#fff"/></svg></span><span class="rv-num">4.9</span></div>
+          <div class="rv-stars"><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg><svg data-i="star"></svg></div>
+          <p class="rv-lbl">Vlerësimi mesatar nga pacientët në Google Maps</p>
+          <p class="rv-ask">Keni qenë pacient te ne? Na tregoni si ishte përvoja juaj, që të na ndihmoni të bëhemi edhe më të mirë.</p>
+          <a class="rv-link" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener">Shkruani një vlerësim në Google<svg data-i="ur"></svg></a>
+        </div>
+        <div class="rv-promise">
+          <h3>Premtimi ynë për ju</h3>
+          <div class="rv-list" id="t-track"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSPITAL PHOTOS -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Spitali</span><h2>Brenda Rezonanca 2</h2></div><a class="btn" href="#/rreth-nesh">Më shumë për ne<svg data-i="ur"></svg></a></div>
+      <div class="gallery">
+        <figure class="photo big"><img src="img/rezonanca-2-fasada.webp" alt="Hyrja e Spitalit Rezonanca 2" loading="lazy" width="448" height="315" style="object-position:22% 60%"></figure>
+        <figure class="photo"><img src="img/rezonanca-2-ndertesa.webp" alt="Ndërtesa e Spitalit Rezonanca 2" loading="lazy"></figure>
+        <figure class="photo"><img src="img/rezonanca-2-qielli.webp" alt="Spitali Rezonanca 2 nga jashtë" loading="lazy"></figure>
+        <figure class="photo wide"><img src="img/rezonanca-2-ekipi-shkallet.webp" alt="Ekipi i Spitalit Rezonanca 2" loading="lazy" width="1320" height="689" style="object-position:50% 40%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec tone-mint">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Pyetje</span><h2>Keni pyetje?</h2></div><a class="btn" href="#/kontakt">Të gjitha<svg data-i="ur"></svg></a></div>
+      <div class="faq-wrap">
+        <figure class="photo faq-img"><img src="img/rezonanca-2-fasada.webp" alt="Hyrja e Spitalit Rezonanca 2" loading="lazy" width="448" height="315" style="object-position:30% 60%"></figure>
+        <div class="acc" data-faq="3"></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-slot="cta"></div>
+</section>
+
+<!-- ================= SERVICES HUB ================= -->
+<section data-page="sherbimet">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Shërbimet</p>
+    <h1>Shërbimet tona</h1>
+    <p class="lead" style="margin-top:16px">Zgjidhni repartin dhe rezervoni te mjeku që ju nevojitet.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap"><div class="svc-grid" id="all-svc"></div></div></div>
+  <div data-slot="cta"></div>
+</section>
+
+<!-- ================= DEPARTMENT ================= -->
+<section data-page="repart"><div id="dept"></div><div data-slot="cta"></div></section>
+
+<!-- ================= DOCTORS ================= -->
+<section data-page="mjeket">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Mjekët</p>
+    <h1>Mjekët tanë</h1>
+    <p class="lead" style="margin-top:16px">Njihuni me specialistët që kujdesen për ju.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap">
+    <div class="filters" id="doc-filters"></div>
+    <div class="case-grid" id="all-docs"></div>
+  </div></div>
+  <div data-slot="cta"></div>
+</section>
+
+<!-- ================= DOCTOR PROFILE ================= -->
+<section data-page="mjeku"><div id="doc-profile"></div><div data-slot="cta"></div></section>
+
+<!-- ================= VISITING ================= -->
+<section data-page="specialistet">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Specialistë nga jashtë</p>
+    <h1 style="max-width:820px">Specialistë nga jashtë</h1>
+    <p class="lead" style="margin-top:16px">Mjekë që punojnë jashtë vendit vijnë rregullisht në Rezonanca 2. Rezervoni para se të mbushen terminet.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap">
+    <div id="page-visits"></div>
+    <div class="notify">
+      <div>
+        <h2>Mos e humbisni vizitën e radhës</h2>
+        <p class="lead" style="margin-top:14px">Lini numrin tuaj dhe ju njoftojmë kur vjen specialisti që ju nevojitet.</p>
+      </div>
+      <form class="book" data-demo>
+        <label class="f">Emri dhe mbiemri<input required autocomplete="name"></label>
+        <label class="f">Telefoni<input required type="tel" autocomplete="tel" placeholder="+383"></label>
+        <label class="f">Specialiteti që ju intereson<select><option>Kirurgji abdominale</option><option>Gastroenterologji</option><option>Pediatri</option><option>Tjetër</option></select></label>
+        <button class="btn" type="submit">Më njoftoni<svg data-i="ur"></svg></button>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section data-page="lajme">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Lajme</p>
+    <h1>Lajme dhe këshilla</h1>
+    <p class="lead" style="margin-top:16px">Lajmet e spitalit dhe përgjigje të qarta nga mjekët e Rezonanca 2.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap">
+    <div class="filters" id="news-filters"></div>
+    <div class="art-grid" id="all-news"></div>
+  </div></div>
+</section>
+
+<section data-page="lajm"><div id="article"></div><div data-slot="cta"></div></section>
+
+<!-- ================= BOOKING ================= -->
+<section data-page="rezervo">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Rezervo terminin</p>
+    <h1>Rezervo terminin</h1>
+    <p class="lead" style="margin-top:16px">Plotësoni formularin dhe ju telefonojmë për ta konfirmuar terminin.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap ci-grid">
+    <div class="ci-form"><div data-slot="form"></div></div>
+    <div class="ci-left"><div class="ci-card"><h2 style="font-size:30px">Preferoni të telefononi?</h2><div class="ci-lines" data-slot="contacts"></div></div></div>
+  </div></div>
+</section>
+
+<section data-page="faleminderit">
+  <div class="sec"><div class="wrap thanks">
+    <div class="big-ic"><svg data-i="check"></svg></div>
+    <h1 style="font-size:clamp(32px,4vw,48px)">Faleminderit, e morëm kërkesën tuaj</h1>
+    <p class="lead" style="margin:18px auto 0">Ju telefonojmë së shpejti për ta konfirmuar orën. Nëse keni nevojë urgjente, na telefononi në +383 49 603 330.</p>
+    <p style="margin-top:22px;font-weight:600">Në rast urgjence mjekësore, telefononi 112 ose 194.</p>
+    <p class="form-note" style="margin-top:28px">Në faqen e vërtetë, këtu regjistrohet ngjarja "Lead" e Meta Pixel për reklamat.</p>
+    <a class="btn btn-ghost" style="margin-top:28px" href="#/">Kthehu në ballinë</a>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-page="rreth-nesh">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Rreth nesh</p>
+    <h1>Rreth Rezonanca 2</h1>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap two-col">
+    <div class="panel">
+      <p style="font-size:19px">Rezonanca 2 është spital i përgjithshëm me mjekë specialistë, diagnostikë dhe kirurgji nën një çati. Qëllimi ynë është i thjeshtë: që ju të merrni kujdes të mirë mjekësor këtu, pa pasur nevojë të udhëtoni jashtë.</p>
+      <p style="margin-top:22px;color:var(--muted)">Spitali është pjesë e Alma Mater Europaea Campus College Rezonanca. Në një vend gjeni konsultat me specialistë, rezonancën magnetike dhe CT-në, laboratorin, kirurgjinë dhe urgjencën 24 orë.</p>
+      <a class="btn" style="margin-top:30px" href="#/mjeket">Njihuni me ekipin<svg data-i="ur"></svg></a>
+    </div>
+    <figure class="photo" style="min-height:360px;border-radius:28px"><img src="img/rezonanca-2-ekipi-ndertesa.webp" alt="Ekipi i Rezonanca 2 para spitalit" loading="lazy" width="1320" height="655" style="object-position:50% 55%"></figure>
+  </div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap"><figure class="photo about-team"><img src="img/rezonanca-2-ekipi-shkallet.webp" alt="Ekipi i Spitalit Rezonanca 2" loading="lazy" width="1320" height="689" style="object-position:50% 40%"></figure></div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap"><div class="gallery">
+    <div class="tile"><i><svg data-i="scan"></svg></i><b>Rezonancë magnetike dhe CT</b><small>Diagnostikë në vend, pa ju dërguar gjetiu</small></div><div class="tile"><i><svg data-i="flask"></svg></i><b>Laboratori</b><small>Analizat bëhen brenda spitalit</small></div><div class="tile"><i><svg data-i="scalpel"></svg></i><b>Kirurgjia</b><small>Operacione me kirurgë nga Kosova dhe Gjermania</small></div><div class="tile"><i><svg data-i="clock"></svg></i><b>Urgjenca 24 orë</b><small>Çdo ditë, ditë e natë</small></div>
+  </div></div></div>
+  <div data-slot="cta"></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section data-page="kontakt">
+  <div class="page-hero"><div class="wrap">
+    <p class="crumbs"><a href="#/">Ballina</a> / Kontakt</p>
+    <h1>Na kontaktoni</h1>
+    <p class="lead" style="margin-top:16px">Na telefononi, na shkruani ose plotësoni formularin.</p>
+  </div></div>
+  <div class="sec" style="padding-top:24px"><div class="wrap">
+    <div class="two-col">
+      <div class="panel"><div class="ci-lines" style="margin-top:0" data-slot="contacts"></div></div>
+      <a class="map-card" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener"><figure class="photo"><img src="img/rezonanca-2-qielli.webp" alt="Spitali Rezonanca 2 nga jashtë" loading="lazy" width="516" height="387" style="object-position:50% 60%"></figure><div class="mc-body"><span class="ic"><svg data-i="pin"></svg></span><div><b>Si të na gjeni</b><p>Kilometri i 9-të i magjistrales Prishtinë – Ferizaj, afër Prishtina Mall, mbrapa Spitalit Bahçeci</p><span class="link">Hape në Google Maps<svg data-i="ur"></svg></span></div></div></a>
+    </div>
+    <div class="sec-head" style="margin-top:80px"><h2>Pyetje të shpeshta</h2></div>
+    <div class="faq-wrap">
+      <figure class="photo faq-img"><img src="img/rezonanca-2-fasada.webp" alt="Hyrja e Spitalit Rezonanca 2" loading="lazy" width="448" height="315" style="object-position:30% 60%"></figure>
+      <div class="acc" data-faq="all"></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<!-- shared contact info + form (cloned into each page) -->
+<template id="tpl-cta">
+  <section class="sec cta-sec"><div class="wrap ci-grid">
+    <div class="ci-left">
+      <div class="ci-card">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Na kontaktoni</h2>
+        <p>Jemi këtu për çdo pyetje ose termin. Rezervoni sot dhe ju telefonojmë për ta konfirmuar orën.</p>
+        <div class="ci-social"><a href="https://www.facebook.com/spitalirezonanca2" target="_blank" rel="noopener" aria-label="Facebook"><svg data-i="fb"></svg></a><a href="https://www.instagram.com/spitali_rezonanca2" target="_blank" rel="noopener" aria-label="Instagram"><svg data-i="ig"></svg></a><a href="tel:+38349603330" aria-label="Telefono"><svg data-i="phone"></svg></a><a href="mailto:hospital@rezonanca-rks.com" aria-label="Email"><svg data-i="mail"></svg></a></div>
+        <div class="ci-lines" data-slot="contacts"></div>
+      </div>
+      <figure class="photo ci-photo"><img src="img/rezonanca-2-ndertesa.webp" alt="Ndërtesa e Spitalit Rezonanca 2" loading="lazy" width="851" height="315" style="object-position:40% 50%"></figure>
+    </div>
+    <div class="ci-form"><div data-slot="form"></div></div>
+  </div></section>
+</template>
+
+<template id="tpl-form">
+  <form class="book" data-demo data-thanks>
+    <label class="f">Emri dhe mbiemri<input required autocomplete="name" placeholder="Emri juaj"></label>
+    <label class="f">Numri i telefonit<input required type="tel" autocomplete="tel" placeholder="+383"></label>
+    <label class="f">Shërbimi<select data-slot="dept-options"></select></label>
+    <label class="f">Data e preferuar<input type="date"></label>
+    <label class="f">Mesazh (opsional)<textarea placeholder="Shkruani shkurt arsyen e vizitës."></textarea></label>
+    <label class="consent"><input type="checkbox" required><span>Pajtohem që Rezonanca 2 të përdorë të dhënat e mia për të më kontaktuar për terminin. <a href="#/kontakt">Politika e privatësisë</a></span></label>
+    <button class="btn" type="submit">Rezervo terminin<svg data-i="ur"></svg></button>
+    <p class="form-note">Në rast urgjence mjekësore, telefononi 112 ose 194.</p>
+  </form>
+</template>
+
+<template id="tpl-contacts">
+  <a class="cl" href="tel:+38349603330"><span class="ic"><svg data-i="phone"></svg></span><b>+383 49 603 330</b></a>
+  <a class="cl" href="mailto:hospital@rezonanca-rks.com"><span class="ic"><svg data-i="mail"></svg></span><span>hospital@rezonanca-rks.com</span></a>
+  <a class="cl" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener"><span class="ic"><svg data-i="pin"></svg></span><span>Kilometri i 9-të i magjistrales Prishtinë – Ferizaj, afër Prishtina Mall, mbrapa Spitalit Bahçeci</span></a>
+  <div class="cl"><span class="ic"><svg data-i="clock"></svg></span><span><b>Urgjenca 24 orë</b>, çdo ditë</span></div>
+</template>
+
+<section class="band-sec"><div class="wrap">
+  <div class="band">
+    <h2>Rezervoni terminin tuaj në Rezonanca 2</h2>
+    <img class="band-person" src="img/dr-arsim-elezaj.webp" alt="Dr. Arsim Elezaj" loading="lazy" width="640" height="746">
+    <form class="band-form" data-demo data-thanks><input type="tel" required placeholder="Numri juaj i telefonit" aria-label="Numri juaj i telefonit"><button class="btn" type="submit">Më telefononi</button></form>
+  </div>
+</div></section>
+
+<footer class="site">
+  <div class="foot">
+    <svg class="foot-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+    <div>
+      <div class="f-brand"><img src="img/logo-teal.webp" alt="" width="118" height="93"><div><b>Rezonanca 2</b><small>Spitali i Përgjithshëm</small></div></div>
+      <div class="f-soc"><a href="https://www.facebook.com/spitalirezonanca2" target="_blank" rel="noopener" aria-label="Facebook"><svg data-i="fb"></svg></a><a href="https://www.instagram.com/spitali_rezonanca2" target="_blank" rel="noopener" aria-label="Instagram"><svg data-i="ig"></svg></a></div>
+      <div class="f-hr"></div>
+      <div class="f-cols">
+        <div><h4>Shërbimet</h4><a href="#/repart/kardiologji">Kardiologji</a><a href="#/repart/radiologji">MRI · CT</a><a href="#/repart/kirurgji-abdominale">Kirurgji</a><a href="#/sherbimet">Të gjitha</a></div>
+        <div><h4>Lidhje të shpejta</h4><a href="#/mjeket">Mjekët</a><a href="#/specialistet">Specialistë nga jashtë</a><a href="#/lajme">Lajme</a><a href="#/rreth-nesh">Rreth nesh</a><a href="#/rezervo">Rezervo</a></div>
+        <div><h4>Ligjore</h4><a href="#/kontakt">Politika e privatësisë</a></div>
+      </div>
+    </div>
+    <div class="f-line"></div>
+    <div class="f-right">
+      <h3>Urgjenca 24 orë,<br>çdo ditë</h3>
+      <div class="f-call"><a class="num" href="tel:+38349603330"><svg data-i="phone"></svg>+383 49 603 330</a><a class="btn btn-sm" href="tel:+38349603330">Telefono</a></div>
+      <p>Kilometri i 9-të i magjistrales Prishtinë – Ferizaj, afër Prishtina Mall, mbrapa Spitalit Bahçeci</p>
+      <p>Në rast urgjence të rëndë, telefononi <b>112</b> ose <b>194</b>.</p>
+      <p class="copy">© 2026 Rezonanca 2. Të gjitha të drejtat të rezervuara. Ndërtuar nga Rrjeti Agency.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" href="#" aria-label="Kthehu lart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div class="mbar">
+  <a class="btn btn-ghost" href="tel:+38349603330"><svg data-i="phone"></svg>Telefono</a>
+  <a class="btn" href="#/rezervo">Rezervo</a>
+</div>
+
+<script>
+const IC={
+ heart:'M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z',
+ drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+ gastro:'M8 3v5a4 4 0 0 0 4 4h2a4 4 0 0 1 0 8h-4a5 5 0 0 1-5-5',
+ scalpel:'M4 20l9-9M13 11l6.5-6.5a1.5 1.5 0 0 1 2 2L15 13M13 11l2 2',
+ bone:'M8 8l8 8M5.6 6.4a2 2 0 1 1 2.6-2.2M6.4 9.4A2 2 0 1 1 4.2 6.8M18.4 17.6a2 2 0 1 1-2.6 2.2M17.6 14.6a2 2 0 1 1 2.2 2.6',
+ scan:'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8M12 8v8',
+ flask:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9',
+ ear:'M7 9a5 5 0 1 1 10 0c0 3.5-3.5 4.5-3.5 8a3 3 0 0 1-6 0M10 9a2 2 0 1 1 4 0',
+ child:'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 21v-6l-3-3 3-2h8l3 2-3 3v6',
+ face:'M12 21c-4 0-7-4-7-9a7 7 0 0 1 14 0c0 5-3 9-7 9zM9.5 15a3.5 3.5 0 0 0 5 0M9 10h.01M15 10h.01',
+ brain:'M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2V5a1 1 0 0 0-2-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5 2V5a1 1 0 0 1 2-1z',
+ steth:'M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2M20 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+ ribbon:'M12 3a3.5 3.5 0 0 0-3 5.3L15 21M12 3a3.5 3.5 0 0 1 3 5.3L9 21',
+ female:'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 14v7M9 18h6',
+ phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+ mail:'M4 6h16v12H4zM4 7l8 6 8-6',
+ pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+ clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+ chat:'M4 5h16v11H9l-5 4z',
+ arrow:'M5 12h14M13 6l6 6-6 6',
+ calendar:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+ check:'M5 12l5 5L20 7',
+ globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
+ camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+ building:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M12 10h.01M10 7h4M12 5v4',
+ megaphone:'M4 10v4h3l6 4V6L7 10H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',
+ pulse:'M3 12h4l2-5 4 10 2-5h6',
+ fb:'M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z',
+ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
+function paintIcons(root){root.querySelectorAll('svg[data-i]').forEach(s=>{const k=s.dataset.i;s.outerHTML=svg(k)})}
+
+const DOCS={
+ 'agim-krasniqi':['Dr. Agim Krasniqi','Kardiologji','kardiologji'],
+ 'shkelzen-muriqi':['Dr. Shkelzen Muriqi','Anesteziologji','anesteziologji'],
+ 'besnik-ismajli':['Dr. Besnik Ismajli','Gastroenterologji','gastroenterologji'],
+ 'qendrim-zenelaj':['Dr. Qendrim Zenelaj','Gastroenterologji','gastroenterologji'],
+ 'leutrim-shabani':['Dr. Leutrim Shabani','Gastroenterologji','gastroenterologji'],
+ 'fatmir-imeraj':['Dr. Fatmir Imeraj','Kirurg abdominal nga Gjermania','kirurgji-abdominale'],
+ 'shkodran-krasniqi':['Dr. Shkodran Krasniqi','Kirurg visceral dhe metabolik nga Gjermania','kirurgji-abdominale'],
+ 'rrahman-shala':['Dr. Rrahman Shala','Ortopedi','ortopedi'],
+ 'serbeze-kabashi':['Dr. Serbeze Kabashi','Radiologji (MRI · CT)','radiologji'],
+ 'diana-budima':['Dr. Diana Budima','Specialiste e biokimisë klinike','laborator'],
+ 'arsim-elezaj':['Dr. Arsim Elezaj','ORL','orl'],
+ 'murat-berisha':['Dr. Murat Berisha','Kirurgji e fëmijëve','kirurgji-femijeve'],
+ 'sami-salihu':['Dr. Sami Salihu','Kirurgji maksilofaciale','maksilofaciale'],
+ 'leminot-salihu':['Dr. Leminot Salihu','Kirurgji maksilofaciale','maksilofaciale'],
+ 'agron-bytyqi':['Prof. Dr. Agron Bytyqi','Kirurgji maksilofaciale','maksilofaciale','prof-dr-agron-bytyqi'],
+ 'avdyl-shoshi':['Dr. Avdyl Shoshi','Kirurgji maksilofaciale','maksilofaciale'],
+ 'faik-qosja':['Dr. Faik Qosja','Neurokirurgji','neurokirurgji'],
+ 'shefki-dragusha':['Dr. Shefki Dragusha','Neurokirurgji','neurokirurgji'],
+ 'clirim-vehapi':['Dr. Çlirim Vehapi','Mjekësi e përgjithshme','mjekesi-pergjithshme'],
+ 'filiz-bilir':['Prof. Assoc. Dr. Filiz Bilir','Onkologji','onkologji'],
+ 'cemil-bilir':['Dr. Cemil Bilir','Onkologji','onkologji'],
+ 'caner-aktas':['Dr. Caner Aktaş','Onkologji','onkologji',null],
+ 'rame-zeqiri':['Dr. Ramë Zeqiri','Gjinekologji · HSG','gjinekologji',null],
+ 'dardan-sadiku':['Dr. Dardan Sadiku','Kirurgji plastike','plastike',null]
+};
+const img=id=>{const d=DOCS[id];if(d[3]===null)return null;return 'img/'+(d[3]||('dr-'+id))+'.webp'};
+
+const DEPTS=[
+ ['kardiologji','Kardiologji','heart','Kujdes për zemrën tuaj, nga kontrolla e rregullt te trajtimi.',['agim-krasniqi'],1],
+ ['gastroenterologji','Gastroenterologji','gastro','Probleme me stomakun dhe zorrët, përfshirë endoskopinë.',['leutrim-shabani','besnik-ismajli','qendrim-zenelaj'],1],
+ ['kirurgji-abdominale','Kirurgji abdominale','scalpel','Operacione të barkut nga kirurgë me përvojë në Gjermani.',['shkodran-krasniqi','fatmir-imeraj'],1],
+ ['ortopedi','Ortopedi','bone','Kujdes për kockat, nyjet dhe lëvizjen tuaj.',['rrahman-shala'],1],
+ ['radiologji','Radiologji (MRI · CT)','scan','Rezonancë magnetike, CT dhe radiografi në një vend.',['serbeze-kabashi'],1],
+ ['laborator','Laborator','flask','Analiza dhe biokimi klinike me rezultate të sakta.',['diana-budima'],1],
+ ['orl','ORL','ear','Veshi, hunda dhe fyti, për të rritur dhe për fëmijë.',['arsim-elezaj'],1],
+ ['onkologji','Onkologji','ribbon','Diagnostikim dhe trajtim i kancerit nga një ekip i specializuar.',['filiz-bilir','cemil-bilir','caner-aktas'],1],
+ ['anesteziologji','Anesteziologji','drop','Anestezi e sigurt dhe kujdes i vazhdueshëm gjatë çdo operacioni.',['shkelzen-muriqi']],
+ ['kirurgji-femijeve','Kirurgji e fëmijëve','child','Kujdes kirurgjik i butë për më të vegjlit.',['murat-berisha']],
+ ['maksilofaciale','Kirurgji maksilofaciale','face','Kirurgji e fytyrës, nofullave dhe gojës.',['sami-salihu','leminot-salihu','agron-bytyqi','avdyl-shoshi']],
+ ['neurokirurgji','Neurokirurgji','brain','Trajtim kirurgjik për trurin, shtyllën kurrizore dhe nervat.',['faik-qosja','shefki-dragusha']],
+ ['mjekesi-pergjithshme','Mjekësi e përgjithshme','steth','Vizita e parë dhe udhëzim te specialisti i duhur.',['clirim-vehapi']],
+ ['gjinekologji','Gjinekologji','female','Kontrolla gjinekologjike, testi PAP dhe HSG.',['rame-zeqiri']],
+ ['plastike','Kirurgji plastike','face','Kirurgji plastike dhe rindërtuese.',['dardan-sadiku']]
+];
+
+const DEPT_FULL={
+ 'kirurgji-abdominale':{promise:'Operacione të barkut nga kirurgë me përvojë në Gjermani, këtu në Rezonanca 2.',when:'Kur duhet të vizitoni kirurgun',signs:['Dhimbje barku që përsëritet ose nuk kalon','Një fryrje ose gungë në bark ose në ijë','Kur mjeku ju ka thënë se keni nevojë për operacion','Kur doni një mendim të dytë para operacionit'],note:'Terminet caktohen sipas orarit të tyre, prandaj rezervoni me kohë.',cta:'Rezervo konsultën',faq:[['Si ta rezervoj konsultën?','Plotësoni formularin ose na telefononi në +383 49 603 330. Ju telefonojmë për ta konfirmuar orën.'],['Kur vijnë kirurgët nga Gjermania?','Datat e radhës janë te faqja Specialistë nga jashtë.'],['Sa zgjat shërimi pas operacionit?','Varet nga lloji i operacionit. Kirurgu jua shpjegon gjatë konsultës.']]},
+ 'gastroenterologji':{promise:'Fryrje, djegie apo dhimbje stomaku? Gjeni shkakun me specialistët tanë.',when:'Kur duhet të vizitoni gastroenterologun',signs:['Fryrje ose djegie që zgjat më shumë se disa javë','Dhimbje barku pas ngrënies','Ndryshime në tretje pa shkak të qartë','Kur mjeku ju rekomandon endoskopi'],cta:'Rezervo terminin',faq:[['Si ta rezervoj terminin?','Plotësoni formularin ose na telefononi në +383 49 603 330. Ju telefonojmë për ta konfirmuar orën.']]}
+};
+
+const VISITS=[
+ ['shkodran-krasniqi','21 dhjetor – 3 janar','Terminet caktohen sipas orarit të tij, prandaj rezervoni me kohë.'],
+ ['fatmir-imeraj','nga 10 janari','Vjen bashkë me Dr. Shkodran Krasniqi. Rezervoni me kohë.']
+];
+
+const NEWS=[
+ {s:'dr-krasniqi-dhjetor',cat:'Lajm',d:'15 dhjetor 2026',t:'Dr. Shkodran Krasniqi pranon pacientë nga 21 dhjetori',x:'Kirurgu visceral dhe metabolik nga Gjermania është në Rezonanca 2 nga 21 dhjetori deri më 3 janar. Terminet caktohen sipas orarit të tij, prandaj rezervoni me kohë.',doc:'shkodran-krasniqi',dept:'kirurgji-abdominale',cta:'Rezervo konsultën'},
+ {s:'dr-imeraj-janar',cat:'Lajm',d:'15 dhjetor 2026',t:'Dr. Fatmir Imeraj vjen nga 10 janari',x:'Kirurgu abdominal nga Gjermania pranon pacientë në Rezonanca 2 nga 10 janari, bashkë me Dr. Shkodran Krasniqi.',doc:'fatmir-imeraj',dept:'kirurgji-abdominale',cta:'Rezervo konsultën'},
+ {s:'endoskopia',cat:'Këshillë',d:'Dhjetor 2026',t:'Fryrje dhe djegie: kur ju duhet endoskopia?',x:'Fryrja ose djegia që zgjat disa javë ka nevojë për kontrollë. Ja kur gastroenterologu mund t’ju rekomandojë endoskopinë.',doc:'leutrim-shabani',dept:'gastroenterologji',cta:'Rezervo te gastroenterologu'},
+ {s:'iskemia',cat:'Këshillë',d:'Dhjetor 2026',t:'3 shenja të iskemisë që kërkojnë veprim të menjëhershëm',x:'Kur shenjat shfaqen papritur, çdo minutë ka rëndësi. Telefononi menjëherë 112 ose 194.',alert:'112 · 194',cta:'Telefononi 112'},
+ {s:'testi-pap',cat:'Këshillë',d:'Dhjetor 2026',t:'Sa shpesh duhet ta bëni testin PAP?',x:'Testi PAP është një nga kontrollat më të thjeshta që mbron shëndetin e gruas. Ja pse nuk duhet ta shtyni.',doc:'filiz-bilir',dept:'onkologji',cta:'Rezervo testin PAP'},
+ {s:'femija-gerhet',cat:'Këshillë',d:'Dhjetor 2026',t:'Fëmija gërhet dhe merr frymë me gojë?',x:'Gërhitja e rastit gjatë një ftohjeje është normale. Ja kur gërhitja e fëmijës ka nevojë për kontrollë te ORL.',doc:'arsim-elezaj',dept:'orl',cta:'Rezervo te ORL'}
+];
+
+
+IC.ur='M7 17L17 7M8 7h9v9';
+IC.chev='M9 6l6 6-6 6';
+IC.chevL='M15 6l-6 6 6 6';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const deptBy=s=>DEPTS.find(d=>d[0]===s);
+const initials=n=>n.replace(/^(Prof\.\s*)?(Assoc\.\s*)?(Dr\.\s*)/,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+const camSlot=n=>`<div class="initials"><span>${initials(n)}</span></div>`;
+
+function docCard(id){const d=DOCS[id],src=img(id),dep=deptBy(d[2]);return `<a class="case" href="#/mjeku/${id}"><div class="pic">${src?`<img loading="lazy" src="${src}" alt="${d[0]}">`:camSlot(d[0])}</div><div class="txt"><small>Mjeku</small><b>${d[0]}</b><small>Specialiteti</small><b>${d[1]}</b><span class="more">Shiko profilin${svg('chev')}</span></div></a>`}
+function svcCard(d){return `<a class="svc-card" href="#/repart/${d[0]}"><div class="svc-img"><img class="sp" loading="lazy" src="img/svc-${d[0]}.webp" alt="${d[1]}"><span class="tagic"><i>${svg(d[2])}</i>${d[4].length} ${d[4].length>1?'mjekë':'mjek'}</span><span class="go">${svg('ur')}</span></div><h3>${d[1]}</h3><p>${d[3]}</p></a>`}
+const nIc=n=>n.cat==='Lajm'?'megaphone':'pulse';
+function newsItem(n){const src=n.cat==='Lajm'&&n.doc&&img(n.doc);return `<a class="art-card" href="#/lajm/${n.s}">${src?`<img class="ph" loading="lazy" src="${src}" alt="">`:`<span class="bigic">${svg(nIc(n))}</span>`}<div class="meta"><span>${n.cat}</span><span>·</span><span>${n.d}</span></div><h3>${n.t}</h3><span class="read">Lexo më shumë${svg('ur')}</span></a>`}
+const PLAN={
+ 'shkodran-krasniqi':['Konsultë për probleme të barkut','Mendim i dytë para operacionit','Kontrollë pas një operacioni të mëparshëm','Terminet caktohen sipas orarit të tij'],
+ 'fatmir-imeraj':['Konsultë për probleme të barkut','Mendim i dytë para operacionit','Vjen bashkë me Dr. Shkodran Krasniqi','Terminet caktohen sipas orarit të tij']
+};
+function planCard(v,home){const d=DOCS[v[0]];return `<div class="plan"><div><h2>${home?'Specialistë nga Gjermania, pa dalë nga Kosova':d[0]}</h2><p class="lead">${d[0]}, ${d[1].toLowerCase().replace('nga gjermania','nga Gjermania')}, pranon pacientë në Rezonanca 2.</p><div class="when">${v[1]}</div><div class="who">${svg('calendar')}${d[0]} · Rezonanca 2</div><ul class="checks">${PLAN[v[0]].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#/rezervo">Rezervo konsultën${svg('ur')}</a>${home?`<p class="also">Dr. Fatmir Imeraj vjen nga 10 janari. <a href="#/specialistet">Shiko të gjithë specialistët</a></p>`:''}</div><div class="plan-art"><img loading="lazy" src="${img(v[0])}" alt="${d[0]}"></div></div>`}
+
+// FAQ data
+const FAQ=[
+ ['Si ta rezervoj terminin?','Plotësoni formularin te faqja Rezervo terminin, na telefononi në +383 49 603 330 ose na shkruani në hospital@rezonanca-rks.com.'],
+ ['A keni urgjencë 24 orë?','Po. Urgjenca e Rezonanca 2 punon 24 orë në ditë, çdo ditë. Për ndihmë të shpejtë na telefononi në +383 49 603 330. Në rast urgjence të rëndë, telefononi 112 ose 194.'],
+ ['Ku ndodhet spitali?','Kilometri i 9-të i magjistrales Prishtinë – Ferizaj, afër Prishtina Mall, mbrapa Spitalit Bahçeci. <a href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener">Hape në Google Maps</a>.'],
+ ['Kur vijnë specialistët nga jashtë?','Datat e radhës janë te faqja Specialistë nga jashtë. Mund të lini numrin dhe ju njoftojmë.']
+];
+const accHTML=list=>list.map((q,i)=>`<details${i===1?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$$('[data-faq]').forEach(el=>{const n=el.dataset.faq;el.innerHTML=accHTML(n==='all'?FAQ:FAQ.slice(0,+n))});
+
+// home
+const avs=['agim-krasniqi','serbeze-kabashi','leutrim-shabani'].map(id=>`<span style="background-image:url(${img(id)})"></span>`).join('');
+
+$('#home-news').innerHTML=NEWS.slice(0,3).map(newsItem).join('');
+$('#home-svc').innerHTML=['kardiologji','gastroenterologji','kirurgji-abdominale','radiologji','onkologji','orl'].map(s=>svcCard(deptBy(s))).join('');
+$('#home-plan').innerHTML=planCard(VISITS[0],true);
+$('#page-visits').innerHTML=VISITS.map(v=>planCard(v,false)).join('');
+$('#home-docs').innerHTML=['shkodran-krasniqi','agim-krasniqi','serbeze-kabashi','filiz-bilir'].map(docCard).join('');
+const TESTI=[['Ju shpjegojmë çdo hap të trajtimit, me fjalë të thjeshta, që të dini çfarë ju pret.','Kujdes i qartë','heart'],['Diagnostika, analizat dhe konsulta te specialisti bëhen në të njëjtin vend.','Gjithçka nën një çati','scan'],['Urgjenca jonë punon 24 orë, çdo ditë. Për ndihmë të shpejtë: +383 49 603 330.','Gjithmonë këtu','clock'],['Kirurgë që punojnë në Gjermani vijnë rregullisht në Rezonanca 2, që ju të mos udhëtoni jashtë.','Specialistë nga jashtë','globe']];
+$('#t-track').innerHTML=TESTI.map(t=>`<div class="rv-item"><i>${svg(t[2])}</i><div><b>${t[1]}</b><p>${t[0]}</p></div></div>`).join('');void +`<div class="t-card go-card"><blockquote>Keni qenë pacient te ne? Lexoni ose shkruani përvojën tuaj në Google.</blockquote><a class="btn gbtn" href="https://maps.app.goo.gl/2PUrHmDn4rXLebcm6" target="_blank" rel="noopener">Vlerësimet në Google${svg('ur')}</a></div>`;
+$$('.n-docs').forEach(e=>e.textContent=Object.keys(DOCS).length);$$('.n-depts').forEach(e=>e.textContent=DEPTS.length);
+
+$('#all-svc').innerHTML=DEPTS.map(svcCard).join('');
+
+// doctors page
+const fl=[['all','Të gjithë'],...DEPTS.map(d=>[d[0],d[1]])];
+$('#doc-filters').innerHTML=fl.map((x,i)=>`<button class="chip${i?'':' on'}" data-f="${x[0]}">${x[1]}</button>`).join('');
+function renderDocs(fk){$('#all-docs').innerHTML=Object.keys(DOCS).filter(id=>(fk==='all'||DOCS[id][2]===fk)).map(docCard).join('')}
+renderDocs('all');
+$('#doc-filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#doc-filters .chip').forEach(c=>c.classList.toggle('on',c===b));renderDocs(b.dataset.f)};
+
+// news page
+$('#news-filters').innerHTML=['Të gjitha','Lajm','Këshillë'].map((x,i)=>`<button class="chip${i?'':' on'}" data-c="${x}">${x==='Lajm'?'Lajme':x==='Këshillë'?'Këshilla':x}</button>`).join('');
+function renderNews(c){$('#all-news').innerHTML=NEWS.filter(n=>c==='Të gjitha'||n.cat===c).map(newsItem).join('')}
+renderNews('Të gjitha');
+$('#news-filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#news-filters .chip').forEach(c=>c.classList.toggle('on',c===b));renderNews(b.dataset.c)};
+
+// slots
+function fillSlots(root){
+  root.querySelectorAll('[data-slot="cta"]').forEach(s=>{s.replaceWith($('#tpl-cta').content.cloneNode(true))});
+  root.querySelectorAll('[data-slot="form"]').forEach(s=>{s.replaceWith($('#tpl-form').content.cloneNode(true))});
+  root.querySelectorAll('[data-slot="contacts"]').forEach(s=>{s.innerHTML=$('#tpl-contacts').innerHTML;s.removeAttribute('data-slot')});
+  root.querySelectorAll('[data-slot="dept-options"]').forEach(s=>{s.innerHTML='<option value="">Zgjidhni shërbimin</option>'+DEPTS.map(d=>`<option>${d[1]}</option>`).join('');s.removeAttribute('data-slot')});
+  paintIcons(root);
+}
+
+const ARC=`<svg class="arc" viewBox="0 0 560 300" aria-hidden="true"><defs><linearGradient id="ag2" x1="0" x2="1"><stop offset="0" stop-color="#8BFFD3"/><stop offset="1" stop-color="#2BF0A8"/></linearGradient></defs><path d="M30 300 A250 250 0 0 1 530 300" fill="none" stroke="url(#ag2)" stroke-width="30" stroke-linecap="round"/></svg>`;
+function renderDept(slug){
+  const d=deptBy(slug)||DEPTS[0],full=DEPT_FULL[d[0]],lead=d[4][0],src=img(lead);
+  $('#dept').innerHTML=`<div class="page-hero" style="padding-bottom:0"><div class="wrap dept-hero"><div style="padding-bottom:56px"><p class="crumbs"><a href="#/">Ballina</a> / <a href="#/sherbimet">Shërbimet</a> / ${d[1]}</p><h1>${d[1]}</h1><p class="lead" style="margin-top:16px">${full?full.promise:d[3]}</p><div class="hero-ctas"><a class="btn" href="#/rezervo">${full?full.cta:'Rezervo terminin'}${svg('ur')}</a><a class="btn btn-light" href="tel:+38349603330">${svg('phone')}Na telefononi</a></div></div><div class="art">${src?`${ARC}<img class="cut" src="${src}" alt="${DOCS[lead][0]}">`:''}</div></div></div>
+  <div class="sec" style="padding-top:56px"><div class="wrap two-col">
+   <div class="panel"><h2>${full?full.when:'Kur duhet të na vizitoni'}</h2>${full?`<ul class="checks">${full.signs.map(s=>`<li>${s}</li>`).join('')}</ul>`:`<ul class="checks"><li>Kur keni shqetësime që nuk kalojnë</li><li>Kur mjeku familjar ju rekomandon specialistin</li><li>Për kontrollë të rregullt ose pas një trajtimi</li><li>Kur doni një mendim të dytë</li></ul>`}</div>
+   <div class="panel"><h2>Çfarë ofrojmë</h2><ul class="checks"><li>Konsultë dhe ekzaminim te specialisti</li><li>Diagnostikë në vend: analiza, rezonancë magnetike dhe CT</li><li>Plan trajtimi i shpjeguar qartë</li><li>Kontrolla pas trajtimit</li></ul></div>
+  </div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>Mjekët e repartit</h2>${full&&full.note?`<p class="lead">${full.note}</p>`:''}</div></div><div class="case-grid">${d[4].map(docCard).join('')}</div></div></div>
+  ${full?`<div class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Pyetje të shpeshta</h2></div><div class="acc">${full.faq.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></div>`:''}`;
+}
+function renderDoc(id){
+  const d=DOCS[id]||DOCS['agim-krasniqi'],src=img(id),dep=deptBy(d[2]);
+  $('#doc-profile').innerHTML=`<div class="page-hero" style="padding-bottom:0"><div class="wrap dept-hero"><div style="padding-bottom:56px"><p class="crumbs"><a href="#/">Ballina</a> / <a href="#/mjeket">Mjekët</a> / ${d[0]}</p><h1>${d[0]}</h1><p class="lead" style="margin-top:14px">${d[1]}${dep&&!d[1].includes(dep[1])?' · '+dep[1]:''}</p><div class="hero-ctas"><a class="btn" href="#/rezervo">Rezervo terminin${svg('ur')}</a><a class="btn btn-light" href="#/repart/${d[2]}">Shiko repartin</a></div></div><div class="art">${src?`${ARC}<img class="cut" src="${src}" alt="${d[0]}">`:camSlot(d[0])}</div></div></div>
+  <div class="sec" style="padding-top:56px"><div class="wrap two-col"><div class="panel"><h2>Për mjekun</h2><p style="margin-top:16px;color:var(--muted)">${d[0]} është pjesë e ekipit të ${dep?dep[1]:d[1]} në Rezonanca 2. Rezervoni një konsultë dhe ju telefonojmë për ta konfirmuar orën.</p></div><div class="panel"><h2>Kur pranon</h2><p style="margin-top:16px;color:var(--muted)">Terminet caktohen sipas orarit të mjekut. Plotësoni formularin ose na telefononi në <a href="tel:+38349603330" style="color:var(--p);font-weight:600">+383 49 603 330</a>.</p></div></div></div>`;
+}
+const ART_BODY={"dr-imeraj-janar": "<p>Dr. Fatmir Imeraj, kirurg abdominal nga Gjermania, pranon pacientë në Rezonanca 2 nga 10 janari, bashkë me Dr. Shkodran Krasniqi.</p><p>Mund të rezervoni konsultë për probleme të barkut ose për një mendim të dytë para operacionit. Terminet caktohen sipas orarit të tij, prandaj rezervoni me kohë.</p>", "endoskopia": "<p>Fryrja dhe djegia e stomakut janë të shpeshta dhe shpesh kalojnë vetë. Nëse zgjasin disa javë, përsëriten shpesh ose vijnë bashkë me humbje peshe, vështirësi në gëlltitje ose të vjella, është mirë t’i tregoni mjekut.</p><p>Gastroenterologu ju dëgjon, ju ekzaminon dhe vendos nëse ju duhet endoskopia.</p>", "iskemia": "<p>Kur shenjat shfaqen papritur, çdo minutë ka rëndësi. Shenjat më të shpeshta janë fytyra që bie nga njëra anë, dobësia e krahut ose këmbës në njërën anë dhe e folura e paqartë.</p><p>Nëse i vëreni këto shenja te vetja ose te dikush tjetër, mos prisni: telefononi menjëherë 112 ose 194.</p>", "testi-pap": "<p>Testi PAP zbulon ndryshimet në qafën e mitrës shumë kohë para se të bëhen problem. Bëhet shpejt, në ambulancë.</p><p>Sa shpesh duhet ta bëni varet nga mosha dhe rezultatet e mëparshme. Gjinekologu ju tregon ritmin e duhur për ju.</p>", "femija-gerhet": "<p>Gërhitja e rastit gjatë një ftohjeje është normale. Nëse fëmija gërhet shumicën e netëve, merr frymë me gojë, ndalon frymëmarrjen për pak sekonda ose është i lodhur gjatë ditës, ia vlen një kontrollë.</p><p>Mjeku ORL kontrollon hundën, fytin dhe bajamet dhe ju thotë nëse duhet trajtim.</p>"};
+function renderArticle(s){
+  const n=NEWS.find(x=>x.s===s)||NEWS[0],src=n.cat==='Lajm'&&n.doc&&img(n.doc);
+  const body=n.s==='dr-krasniqi-dhjetor'
+   ?`<p>Dr. Shkodran Krasniqi, kirurg visceral dhe metabolik nga Gjermania, pranon pacientë në Rezonanca 2 nga 21 dhjetori deri më 3 janar.</p><p>Gjatë kësaj periudhe mund të rezervoni konsultë për probleme të barkut, për një mendim të dytë para operacionit ose për kontrollë pas një operacioni të mëparshëm.</p><p>Terminet caktohen sipas orarit të tij, prandaj rezervoni me kohë. Plotësoni formularin ose na telefononi në +383 49 603 330 dhe ju telefonojmë për ta konfirmuar orën.</p>`
+   :(ART_BODY[n.s]||`<p>${n.x}</p>`);
+  $('#article').innerHTML=`<div class="sec" style="padding-top:56px"><div class="wrap article"><p class="crumbs"><a href="#/">Ballina</a> / <a href="#/lajme">Lajme</a></p><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:var(--p);font-weight:600;margin-bottom:14px"><span>${n.cat}</span><span>${n.d}</span></div><h1 style="font-size:clamp(32px,4.4vw,50px)">${n.t}</h1><div class="art-card cover">${src?`<img class="ph" src="${src}" alt="">`:`<span class="bigic">${svg(nIc(n))}</span>`}</div>${body}<a class="btn" style="margin-top:12px" href="${n.alert?'tel:112':'#/rezervo'}">${n.cta}${svg('ur')}</a></div></div>`;
+}
+
+// router
+function route(){
+  const h=(location.hash||'#/').slice(2).split('/');const p=h[0]||'home';
+  if(p==='repart')renderDept(h[1]);
+  if(p==='mjeku')renderDoc(h[1]);
+  if(p==='lajm')renderArticle(h[1]);
+  $$('[data-page]').forEach(s=>s.classList.toggle('show',s.dataset.page===p));
+  if(!$('[data-page].show'))$('[data-page="home"]').classList.add('show');
+  const cur=$('[data-page].show').dataset.page;
+  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===cur||(cur==='repart'&&a.dataset.nav==='sherbimet')||(cur==='mjeku'&&a.dataset.nav==='mjeket')||(cur==='lajm'&&a.dataset.nav==='lajme')));
+  $('#menu').classList.remove('open');
+  fillSlots(document);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('submit',e=>{const fm=e.target.closest('form[data-demo]');if(!fm)return;e.preventDefault();if(fm.hasAttribute('data-thanks')){location.hash='#/faleminderit'}else{fm.innerHTML='<p style="font-weight:600;color:var(--p)">Faleminderit. Ju njoftojmë kur vjen specialisti. (Demo: asgjë nuk u dërgua.)</p>'}});
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+paintIcons(document);
+route();
+
+(function(){const t=document.querySelector('.to-top');const f=()=>t.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});})();
+</script>
+</body>
+</html>
