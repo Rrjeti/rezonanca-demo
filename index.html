@@ -673,6 +673,28 @@ footer.site{padding:0 20px 20px}
   .tone-dark .plan-art{min-height:360px}
   .tone-dark .plan-art img{height:100%}
 }
+
+/* ===== v15: animations, teal icon circles ===== */
+.pt i{background:var(--p);color:#fff}
+@keyframes rz-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes rz-fade{from{opacity:0}to{opacity:1}}
+@keyframes rz-pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  .show .hero-word,.show .hg-word{animation:rz-fade 1.2s ease both}
+  .show .hero-copy>*{animation:rz-up .7s cubic-bezier(.2,.7,.2,1) both}
+  .show .hero-copy>*:nth-child(1){animation-delay:.05s}
+  .show .hero-copy>*:nth-child(2){animation-delay:.15s}
+  .show .hero-copy>*:nth-child(3){animation-delay:.25s}
+  .show .hero-copy>*:nth-child(4){animation-delay:.35s}
+  .show .hero-copy>*:nth-child(5){animation-delay:.45s}
+  .show .hg img{animation:rz-up .8s cubic-bezier(.2,.7,.2,1) both}
+  .show .hg .b1{animation-delay:.3s}.show .hg .f1{animation-delay:.5s}.show .hg .b2{animation-delay:.7s}.show .hg .f2{animation-delay:.9s}
+  .show .hg .b3{animation-delay:1.1s}.show .hg .f3{animation-delay:1.3s}.show .hg .b4{animation-delay:1.5s}
+  .show .hg-count{animation:rz-pop .6s cubic-bezier(.2,.8,.3,1.2) 1.8s both}
+  .show .hero-rate{animation:rz-up .7s cubic-bezier(.2,.7,.2,1) .6s both}
+  .rv{opacity:0;translate:0 26px;transition:opacity .7s ease var(--rd,0ms),translate .8s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),box-shadow .15s,transform .2s,background .15s}
+  .rv.in{opacity:1;translate:0 0}
+}
 </style>
 </head>
 <body>
@@ -1246,6 +1268,19 @@ function route(){
   $('#menu').classList.remove('open');
   fillSlots(document);
   window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(reveal);
+}
+
+const RZ_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let rzIO=null;
+const RZ_SEL='.sec-head,.t-head,.why-photo,.why-copy,.stats>div,.art-grid>*,.svc-grid>*,.plan>*,.case,.rv-score,.rv-promise,.gallery>*,.faq-wrap>*,.ci-grid>*,.band,.foot,.two-col>*,.panel,.page-head,.about-team';
+function reveal(){
+  if(RZ_RM||!('IntersectionObserver' in window))return;
+  rzIO=rzIO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rzIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  document.querySelectorAll(RZ_SEL).forEach(el=>{
+    if(el.classList.contains('rv')||el.offsetParent===null||el.closest('.hero'))return;
+    const i=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.style.setProperty('--rd',(i%4)*90+'ms');el.classList.add('rv');rzIO.observe(el);
+  });
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('submit',e=>{const fm=e.target.closest('form[data-demo]');if(!fm)return;e.preventDefault();if(fm.hasAttribute('data-thanks')){location.hash='#/faleminderit'}else{fm.innerHTML='<p style="font-weight:600;color:var(--p)">Faleminderit. Ju njoftojmë kur vjen specialisti. (Demo: asgjë nuk u dërgua.)</p>'}});
