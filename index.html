@@ -478,7 +478,7 @@ footer.site{padding:0 20px 20px}
 .hero-art{grid-column:3;grid-row:1;align-self:center;justify-self:center;position:relative;z-index:1;margin-top:10px}
 .hero-art img{display:block;width:min(330px,100%);height:auto;filter:drop-shadow(0 34px 44px rgba(11,47,47,.22));animation:hfloat 6s ease-in-out infinite}
 @keyframes hfloat{50%{transform:translateY(-12px) rotate(-2deg)}}
-@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
+
 .hero-rate{position:relative;z-index:3}
 .hero-docs{position:relative;z-index:3}
 @media (max-width:1024px){
@@ -679,7 +679,6 @@ footer.site{padding:0 20px 20px}
 @keyframes rz-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes rz-fade{from{opacity:0}to{opacity:1}}
 @keyframes rz-pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
-@media (prefers-reduced-motion:no-preference){
   .show .hero-word,.show .hg-word{animation:rz-fade 1.2s ease both}
   .show .hero-copy>*{animation:rz-up .7s cubic-bezier(.2,.7,.2,1) both}
   .show .hero-copy>*:nth-child(1){animation-delay:.05s}
@@ -694,7 +693,7 @@ footer.site{padding:0 20px 20px}
   .show .hero-rate{animation:rz-up .7s cubic-bezier(.2,.7,.2,1) .6s both}
   .rv{opacity:0;translate:0 26px;transition:opacity .7s ease var(--rd,0ms),translate .8s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),box-shadow .15s,transform .2s,background .15s}
   .rv.in{opacity:1;translate:0 0}
-}
+
 </style>
 </head>
 <body>
@@ -1271,7 +1270,7 @@ function route(){
   requestAnimationFrame(reveal);
 }
 
-const RZ_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let rzIO=null;
+const RZ_RM=false;let rzIO=null;
 const RZ_SEL='.sec-head,.t-head,.why-photo,.why-copy,.stats>div,.art-grid>*,.svc-grid>*,.plan>*,.case,.rv-score,.rv-promise,.gallery>*,.faq-wrap>*,.ci-grid>*,.band,.foot,.two-col>*,.panel,.page-head,.about-team';
 function reveal(){
   if(RZ_RM||!('IntersectionObserver' in window))return;
